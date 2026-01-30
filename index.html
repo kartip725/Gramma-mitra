@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gramma-Mitra | Village Problem Solver AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏘️ Gramma-Mitra</h1>
+                <p>AI Assistant for Village Problems & Issues</p>
+            </div>
+            <button class="info-btn" onclick="showAbout()">ℹ️ About</button>
+        </header>
+
+        <!-- Main Chat Container -->
+        <div class="chat-container">
+            <!-- Sidebar Categories -->
+            <aside class="sidebar">
+                <h3>Common Issues</h3>
+                <div class="category-list">
+                    <button class="category-btn" onclick="selectCategory('agriculture')">🌾 Agriculture</button>
+                    <button class="category-btn" onclick="selectCategory('health')">🏥 Health & Sanitation</button>
+                    <button class="category-btn" onclick="selectCategory('education')">📚 Education</button>
+                    <button class="category-btn" onclick="selectCategory('water')">💧 Water & Resources</button>
+                    <button class="category-btn" onclick="selectCategory('infrastructure')">🏗️ Infrastructure</button>
+                    <button class="category-btn" onclick="selectCategory('employment')">💼 Employment</button>
+                    <button class="category-btn" onclick="selectCategory('govt')">📋 Government Schemes</button>
+                    <button class="category-btn" onclick="selectCategory('other')">💬 Other Issues</button>
+                </div>
+                <button class="clear-btn" onclick="clearChat()">Clear Chat</button>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-area">
+                <!-- Welcome Section -->
+                <div id="welcome-section" class="welcome-section">
+                    <div class="welcome-content">
+                        <h2>Welcome to Gramma-Mitra</h2>
+                        <p>Your AI-powered assistant for village problems and issues</p>
+                        <div class="quick-tips">
+                            <h3>How to use:</h3>
+                            <ul>
+                                <li>Select a category or describe your problem</li>
+                                <li>Ask questions about village issues</li>
+                                <li>Get AI-powered solutions and guidance</li>
+                                <li>Receive information on government schemes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Display -->
+                <div id="messages-container" class="messages-container" style="display: none;">
+                    <!-- Messages will be added here -->
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="user-input" 
+                            placeholder="Describe your problem or ask a question..." 
+                            onkeypress="handleKeyPress(event)"
+                        >
+                        <button class="send-btn" onclick="sendMessage()">Send</button>
+                    </div>
+                    <div class="input-hints" id="input-hints"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for About -->
+    <div id="about-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeAbout()">&times;</span>
+            <h2>About Gramma-Mitra</h2>
+            <p>Gramma-Mitra is an AI-powered chatbot designed to help villagers with common problems and issues they face.</p>
+            <h3>Features:</h3>
+            <ul>
+                <li>Solutions for agricultural problems</li>
+                <li>Health and sanitation guidance</li>
+                <li>Educational resources</li>
+                <li>Information on water and resource management</li>
+                <li>Infrastructure problem solutions</li>
+                <li>Employment and skill development info</li>
+                <li>Government schemes and benefits</li>
+            </ul>
+            <p><strong>Note:</strong> This is an AI assistant. For critical medical emergencies, please contact local authorities.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
